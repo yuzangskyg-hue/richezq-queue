@@ -44,12 +44,12 @@
   var dirty = {};
   var painting = false, touchedDoc = null;
 
-  function gasPost(payload) {
+    function gasPost(payload) {
     var auth = getSavedAuth() || {};
     var body = Object.assign({ user: auth.user || "", pass: auth.pass || "" }, payload);
     return fetch(GAS_URL, {
       method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      redirect: "follow",
       body: JSON.stringify(body)
     }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.ok) {
@@ -61,7 +61,8 @@
       }
       return j;
     });
-}
+  }
+
 
   function persistAllState() {
     return gasPost({
@@ -651,13 +652,13 @@ function detailView() {
     try { navigator.clipboard.writeText(v).then(ok, fail); } catch (e) { fail(); }
   }
   function lgErr(t) { state.lg.err = t; state.lg.busy = false; renderModal(); if (ADMIN && !canEdit) render(); }
-  function doLogin() {
+    function doLogin() {
     if (state.lg.busy) return;
     var u = val("l-user").trim(), pw = val("l-pass");
     state.lg.user = u; state.lg.busy = true; state.lg.err = ""; if (ADMIN && !canEdit) render();
     fetch(GAS_URL, {
       method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      redirect: "follow",
       body: JSON.stringify({ action: "login", user: u, pass: pw })
     }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.ok) throw new Error(j.error || "bad_credentials");
@@ -668,6 +669,7 @@ function detailView() {
       lgErr(err.message || "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง");
     });
   }
+
   function doSetup() {
     if (state.lg.busy) return;
     var u = val("l-user").trim(), pw = val("l-pass"), pw2 = val("l-pass2");
@@ -749,8 +751,8 @@ function detailView() {
     if (canRender()) render();
   }
 
-  function refresh() {
-    return fetch(GAS_URL + "?t=" + Date.now(), { cache: "no-store" })
+    function refresh() {
+    return fetch(GAS_URL + "?t=" + Date.now(), { redirect: "follow" })
       .then(function (r) { if (!r.ok) throw new Error("state"); return r.json(); })
       .then(applyState)
       .catch(function (e) {
@@ -758,6 +760,7 @@ function detailView() {
         if (!state.loaded) { state.timedOut = true; render(); }
       });
   }
+
 
   setInterval(function () {
     if (document.hidden || !canRender() || state.modal || Object.keys(dirty).length) return;

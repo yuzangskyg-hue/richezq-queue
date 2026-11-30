@@ -1,0 +1,18 @@
+{
+  "admin": {
+    "user": "admin",
+    "userKey": "admin",
+    "salt": "d9f2d25fc824206c9ad144f5ecd57409",
+    "hash": "b37c6658514889fc29fedd599c5e9de468092fb72e06edefe5150649eebc145f34f91e5402f5491e382d5be5eb5ea9acb89110bcafc7846acde35e1ef94a92a6"
+  },
+  "chars": [],
+  "queue": {},
+  "settings": {
+    "notice": "",
+    "bg": null,
+    "music": null,
+    "contact": {
+      "links": []
+    }
+  }
+}
